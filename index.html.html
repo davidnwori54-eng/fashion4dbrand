@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASHION BRAND | Modern Fashion, Shoes, Bags and Accessories</title>
+<meta name="description" content="Shop women's wear, men's wear, shoes, bags, accessories and streetwear at FASHION BRAND. Style that speaks.">
+<meta property="og:title" content="FASHION BRAND">
+<meta property="og:description" content="Discover the latest looks and elevate your everyday style.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">DISCOVER YOUR STYLE | NEW COLLECTION AVAILABLE</div>
+<header class="top">
+  <div class="wrap nav">
+    <button class="icon burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <a href="#home" class="logo">FASHION BRAND</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#collections">COLLECTIONS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+    </nav>
+    <div class="tools">
+      <button class="icon" id="searchBtn" aria-label="Search">&#9906;</button>
+      <button class="icon" id="cartBtn" aria-label="Open cart">BAG <b id="cartCount">0</b></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>STYLE THAT<br>SPEAKS.</h1>
+    <p>Discover the latest looks, express your individuality and elevate your everyday style.</p>
+    <div class="cta"><a class="btn" href="#new">SHOP NOW</a><a class="btn light" href="#collections">EXPLORE COLLECTION</a></div>
+  </div>
+</section>
+
+<section id="collections"><div class="wrap">
+  <h2>SHOP BY CATEGORY</h2>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="shop" class="alt"><div class="wrap">
+  <h2 id="new">NEW ARRIVALS</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <p class="empty hidden" id="noResults">No products match. <button class="link" id="clearFilter">Clear filters</button></p>
+  <div class="grid" id="gridNew"></div>
+  <h2 id="best" style="margin-top:72px">BEST SELLERS</h2>
+  <div class="grid" id="gridBest"></div>
+</div></section>
+
+<section class="promo" id="promo"><div class="wrap">
+  <h2>YOUR STYLE.<br>YOUR STATEMENT.</h2>
+  <a class="btn light" href="#shop" data-all="1">SHOP THE COLLECTION</a>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=75" alt="Inside a fashion boutique" loading="lazy">
+  <div><h2>MORE THAN<br>FASHION.</h2>
+  <p>FASHION BRAND brings together contemporary style, quality and individuality. We design and select pieces for men and women who want to look sharp without trying too hard, from everyday essentials to standout statements. Replace this text with your own brand story.</p><a class="btn out" href="#shop" data-all="1">SHOP THE LOOK</a></div>
+</div></section>
+
+<section class="news" id="newsletter"><div class="wrap">
+  <h2>STAY IN STYLE.</h2>
+  <p>Be first to hear about new arrivals and offers.</p>
+  <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="newsForm" novalidate>
+    <input type="hidden" name="form-name" value="newsletter">
+    <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+    <label class="sr" for="email">Email address</label>
+    <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+    <button class="btn" type="submit">SUBSCRIBE</button>
+  </form>
+  <p id="newsMsg" role="status"></p>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div><h3>FASHION BRAND</h3><p>Modern fashion for men and women. Clothing, shoes, bags and accessories.</p></div>
+    <div><h4>QUICK LINKS</h4><ul><li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#collections">Collections</a></li><li><a href="#about">About</a></li></ul></div>
+    <div><h4>SHOP</h4><ul id="fCats"></ul></div>
+    <div><h4>CONTACT</h4><ul><li id="fPhone"></li><li id="fEmail"></li><li id="fAddr"></li>
+      <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div>
+  <p class="copy"><button class="link" data-policy="privacy">Privacy Policy</button> · <button class="link" data-policy="terms">Terms and Conditions</button><br><span id="copy"></span></p>
+</div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="dhead"><h3>YOUR BAG</h3><button class="icon" id="closeCart" aria-label="Close cart">&times;</button></div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+
+<dialog id="productDlg" aria-label="Product details"></dialog>
+<dialog id="searchDlg" aria-label="Search">
+  <form method="dialog" class="dtop"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search products" autocomplete="off"><button class="icon" aria-label="Close search">&times;</button></form>
+  <ul id="results"></ul>
+</dialog>
+<dialog id="textDlg" aria-label="Information"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
